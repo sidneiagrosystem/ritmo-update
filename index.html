@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="only light" />
+    <title>Ritmo — Rotina, Treinos e Leituras</title>
+    <meta name="description" content="Aplicativo pessoal mobile-first para controle de rotina diária, atividades físicas e leituras." />
+    <meta property="og:title" content="Ritmo — Rotina, Treinos e Leituras" />
+    <meta property="og:description" content="Aplicativo pessoal mobile-first para controle de rotina diária, atividades físicas e leituras." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ritmo" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ritmo_theme_v1');
+          var isDark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'only dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'only light';
+          }
+          var metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+          if (metaColorScheme) {
+            metaColorScheme.setAttribute('content', isDark ? 'only dark' : 'only light');
+          }
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', isDark ? '#000000' : '#FFFFFF');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-D3Sh5Zum.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BtXjk2eM.css">
+  </head>
+  <body class="bg-slate-50 text-slate-950 dark:bg-black dark:text-white antialiased selection:bg-teal-500/20 selection:text-teal-900 dark:selection:text-teal-100">
+    <div id="root"></div>
+  </body>
+</html>
